@@ -1,0 +1,45 @@
+samples('github:tidalcycles/dirt-samples')
+setcpm(160/4)
+
+
+const short_keys = stack(
+  note("[67 63 62 55]").sound("gm_church_organ").gain("[0.7 0.3@4]*5").attack(0.2).decay(0.8).release(1)
+)
+
+const keys_1 = stack(
+  note("<59 [59@2 60@6] [60@2 62@6] [-@2 65@6]>").sound("gm_acoustic_guitar_nylon").attack(0.05).release(0.9).room(2.5),
+  note("<55 [55@2 56@6] [56@2 58@6] [-@2 -@6]>").sound("gm_acoustic_guitar_nylon").attack(0.05).release(0.9).room(2.5),
+)
+
+const keys_2 = stack(
+  note("<<<72 67> 75> <67 [67 65]>>").sound("gm_fx_atmosphere").attack(0.2).decay(0.8).release(0.5)
+)
+
+const keys_3 = stack(
+  //note("43").sound("supersaw").attack(0.1).decay(0.5).sustain(0.5).release(0.9),
+  note("<[[43,50,55]*2] [[46,51]*2] [[48,55]*2] [[46,51]*2]>").s("supersaw").lpf(400).lpenv(6).lpd(0.15).lpq(8).attack(0.05).decay(0.9).sustain(0.2).release(0.1)
+)
+
+const keys_4 = stack(
+  note("<[43,62,67,74,86] ~ ~ ~ ~ ~ ~ ~>").sound("supersaw").attack(0.5).decay(2).release(4)
+)
+
+const jungle = n(`<<[0@2 0@2 9@2 10 6 5 3 9@2 5 6 10 6] [-@4 9@2 10 6 5 3 9@2 5 6 10 6]>
+                   [0@2 10 6 9@2 10 6 5 3 9@2 5 6 10 6]
+                   [0 - 9 10 9@2 10 10 9 3 5 6 5 6 9 5]
+                   [9@2 3 0 9 10 9 6 5 3 9@2 5 6 9 5]
+                 >`).s("amencutup")
+
+const jungle_2 = n("[0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15]").slow(8)
+  .s("amencutup")
+  .hpf(120)
+  .gain(.9)
+
+$: stack(
+  short_keys.gain(slider(0.05, 0, 0.3, 0.05)),
+  keys_1.gain(slider(0.5, 0, 0.7, 0.05)).delay(0.7),
+  keys_2.gain(slider(0.4, 0, 0.7, 0.05)).lpf(1500),
+  keys_3.gain(slider(0, 0, 0.7, 0.05)).lpf(slider(2000, 100, 2000, 100)).delay(1),
+  keys_4.gain(slider(0,0, 0.7, 0.05)).lpf(1500).room(1),
+  jungle.gain(slider(0.7, 0, 1, 0.05)).lpf(slider(200, 200, 9000, 100)),
+)
